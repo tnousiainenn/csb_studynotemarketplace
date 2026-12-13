@@ -106,7 +106,7 @@ def noteView(request, post_id):
     post = Post.objects.get(id=post_id)
     content = post.content
 
-    #FLAW 1 FIX: UNCOMMENT LINES 73-74
+    #FLAW 1 FIX: UNCOMMENT LINES 110-11
     #if post.forsale != True and request.user != post.owner:
     #    return redirect("/")
     
