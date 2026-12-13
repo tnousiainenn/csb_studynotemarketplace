@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<h1> {{ profileuser.username }}'s profile </h1>
+
+<h2> Notes for sale: </h2>
+{% for note in notesforsale %}
+<li>
+    <a href="/note/{{ note.id }}/"> {{ note.title }}</a>
+</li>
+{% empty %}
+<p>
+    <li>No notes for sale found.</li>
+</p>
+{% endfor %}
+
+<p>
+    <a href="/"> Go back </a>
+</p>
+
+</html>

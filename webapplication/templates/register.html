@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<h1>Register</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        Username: <br />
+        <input type="text" name="username">
+    </p>
+
+    <p>
+        Password: <br />
+        <input type="text" name="password">
+    </p>
+
+    <p>
+        Password again: <br />
+        <input type="text" name="password2">
+    </p>
+
+    <input type="submit" value="Register">
+
+</form>
+</html>

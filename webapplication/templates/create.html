@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        Title: <br />
+        <input type="text" name="title" maxlength="50" required>
+    </p>
+
+    <p>
+        Secret contents: <br />
+        <textarea name="content" rows="5" cols="45" maxlength="1000" required></textarea>
+    </p>
+
+    <p>
+        For sale: <br />
+        <input type="checkbox" name="forsale">
+    </p>
+
+    <p>
+        Price: <br />
+        <input type="number" name="price" min="0" value="0">
+    </p>
+
+    <input type="submit" value="Create note">
+
+</form>
+
+<p>
+    <a href="/"> Go back </a>
+</p>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<h1> {{ post.title }} </h1>
+
+<p>
+    Note owner: <a href="/profile/{{ post.owner.id }}"> {{ post.owner }} </a>
+</p>
+
+<p>
+    Note privacy: 
+    {% if post.forsale %}
+        For sale
+    {% else %}
+        Private
+    {% endif %}
+</p>
+
+{% if post.forsale %}
+<p>
+    Price: {{post.price}}
+</p>
+{% endif %}
+
+<h2>{{ post.title }}</h2>
+
+<p>
+    {{ content }}
+</p>
+
+{% if request.user.id == post.owner.id %}
+<p>
+    <a href="/edit/{{ post.id }}/"> Edit note </a>
+</p>
+
+<p>
+    <a href="/delete/{{ post.id }}/"> Delete note </a>
+</p>
+
+{% endif %}
+
+{% if request.user.id != post.owner.id %}
+<p>
+    <form action="/buy/{{ post.id }}/" method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Buy note"/>
+    </form>
+</p>
+{% endif %}
+
+<p>
+    <a href="/"> Go back </a>
+</p>
+
+</html>

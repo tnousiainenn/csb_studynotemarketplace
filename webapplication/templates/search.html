@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<h1>Search for notes</h1>
+
+<form method="GET">
+    <p>
+        Search:
+        <input type="text" name="query" value="{{ query }}">
+        <input type="submit" value="Search">
+    </p>
+
+</form>
+
+<h2>Results</h2>
+{% for note in results %}
+<ul>
+    <li>
+        <a href="/note/{{ note.id }}/"> {{ note.title }}</a>
+    </li>
+</ul>
+
+{% empty %}
+<p>
+    <li>No notes for sale found.</li>
+</p>
+{% endfor %}
+
+<p>
+    <a href="/"> Go back </a>
+</p>
+
+</html>

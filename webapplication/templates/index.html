@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<h1> Study Note Marketplace </h1> 
+
+{% if request.user.is_authenticated %}
+
+<h2> Logged in as <a href="/profile/{{ request.user.id }}/">{{ request.user.username }} </a></h2>
+    
+<p>
+    Credits: {{ account.balance }}
+</p>
+
+<p>
+    <a href="/search/">Search</a>
+</p>
+
+<p>
+    <a href="/create/">New note</a>
+</p>
+
+<p>
+    <a href="/transfer/">Transfer credits</a>
+</p>
+
+<form action="/logout/" method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Log out"/>
+</form>
+
+
+
+<h3> My notes: </h3>
+<ul>
+{% for note in mynotes %}
+    <li>
+        <a href="/note/{{ note.id }}/"> {{ note.title }}</a>
+    </li>
+
+{% empty %}
+<li>
+    No notes found.
+</li>
+{% endfor %}
+</ul>
+
+<h3> Other accounts' notes listed for sale: </h3>
+<ul>
+{% for note in notesforsale %}
+    <li>
+            <a href="/note/{{ note.id }}/"> {{ note.title }}</a>
+    </li>
+{% empty %}
+    <li>
+        No notes for sale found.
+    </li>
+{% endfor %}
+</ul>
+
+
+
+
+{% else %}
+
+<p>
+    <a href="/login/">Log in</a>
+</p>
+
+<p>
+    <a href="/register/">Register</a>
+</p>
+
+{% endif %}
+
+</html>
+
