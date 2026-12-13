@@ -106,7 +106,7 @@ def noteView(request, post_id):
     post = Post.objects.get(id=post_id)
     content = post.content
 
-    #FLAW 1 FIX: UNCOMMENT LINES 110-11
+    #FLAW 1 FIX: UNCOMMENT LINES 110-111
     #if post.forsale != True and request.user != post.owner:
     #    return redirect("/")
     
@@ -156,7 +156,7 @@ def profileView(request, user_id):
 
 def searchView(request):
     query = request.GET.get("query")
-    #FLAW 3 FIX: UNCOMMENT LINES 160-115, REMOVE LINES 166-169
+    #FLAW 3 FIX: UNCOMMENT LINES 160-164, REMOVE LINES 166-169
     #results = []
     
     #if query:
